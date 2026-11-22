@@ -2,7 +2,7 @@
   "use strict";
 
   const storageKey = "zhe-dong-color-theme";
-  const colors = { light: "#f1f0e9", dark: "#202728" };
+  const colors = { light: "#fcfcfc", dark: "#202728" };
   const isTheme = value => Object.prototype.hasOwnProperty.call(colors, value);
 
   function applyTheme(value) {
