@@ -75,6 +75,13 @@
   "references": [],
   "publications": [
     {
+      "name": "LOON: Efficient Self-Speculative Decoding for Looped Language Models on Mobile NPUs",
+      "publisher": "arXiv preprint arXiv:2612.05572",
+      "releaseDate": "2026-12-03",
+      "website": "https://arxiv.org/abs/2612.05572",
+      "summary": "Zhe Dong, Guanyu Cai, and Jiliang Wang. LOON accelerates self-speculative decoding for looped language models on mobile NPUs without retraining."
+    },
+    {
       "name": "Building Fully On-Device GUI Agents with Mobile NPUs",
       "publisher": "arXiv preprint arXiv:2611.20772",
       "releaseDate": "2026-11-16",
