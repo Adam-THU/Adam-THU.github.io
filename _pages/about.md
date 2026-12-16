@@ -19,8 +19,11 @@ redirect_from:
     </div>
     <div class="contact-links" aria-label="Contact and profile links">
       <a href="mailto:{{ site.author.email }}">Email</a>
+      {% if site.author.googlescholar %}
+      <a href="{{ site.author.googlescholar | escape }}">Google Scholar</a>
+      {% endif %}
       <a href="https://github.com/{{ site.author.github }}">GitHub</a>
-      <a href="{{ '/cv/' | relative_url }}">Curriculum vitae</a>
+      <a href="{{ '/cv/' | relative_url }}">CV</a>
     </div>
   </div>
 </section>

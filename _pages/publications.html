@@ -7,13 +7,15 @@ permalink: /publications/
 
 <section class="document publications-page" aria-labelledby="publications-title">
   <header class="document-header">
-    <h1 id="publications-title">Publications</h1>
+    <div class="section-heading">
+      <h1 id="publications-title">Publications</h1>
+      {% if site.author.googlescholar %}
+      <a href="{{ site.author.googlescholar | escape }}">Google Scholar <span aria-hidden="true">↗</span></a>
+      {% endif %}
+    </div>
     <p class="publications-intro">Research on on-device AI and agentic systems.</p>
   </header>
 {% if site.publications.size > 0 %}
-  {% if site.author.googlescholar %}
-  <p><a href="{{ site.author.googlescholar }}">Google Scholar</a></p>
-  {% endif %}
   {% assign papers = site.publications | sort: 'date' | reverse %}
   {% assign current_year = '' %}
   {% for post in papers %}
