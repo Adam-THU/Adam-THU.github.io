@@ -8,6 +8,7 @@ date: 2026-11-16
 venue: "arXiv preprint"
 excerpt: ""
 arxivurl: "https://arxiv.org/abs/2611.20772"
+redirect_to: "https://arxiv.org/abs/2611.20772"
 authors:
   - Zhe Dong
   - Guanyu Cai

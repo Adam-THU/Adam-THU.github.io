@@ -1,5 +1,5 @@
-{% assign paper_link = post.url | relative_url %}
-{% if post.openreviewurl %}{% assign paper_link = post.openreviewurl %}{% endif %}
+{% assign local_link = post.url | relative_url %}
+{% assign paper_link = post.openreviewurl | default: post.arxivurl | default: local_link %}
 <article class="publication{% unless post.teaser %} publication--text{% endunless %}">
   {% if post.teaser %}
   <a class="publication-figure" href="{{ paper_link | escape }}" aria-label="Read {{ post.title | escape }}">
