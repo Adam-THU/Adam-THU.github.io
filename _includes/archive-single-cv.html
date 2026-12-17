@@ -38,7 +38,14 @@
     {% if post.read_time %}
       <p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
     {% endif %}
-    {% if post.venue%}<p class="archive__item-excerpt" itemprop="description">{{ post.citation }}</p> {% endif %}
+    {% if post.venue %}
+      {% assign citation = post.citation %}
+      {% for author in post.equal_contributors %}
+        {% assign marked_author = author | append: '<sup>*</sup>' %}
+        {% assign citation = citation | replace_first: author, marked_author %}
+      {% endfor %}
+      <p class="archive__item-excerpt" itemprop="description">{{ citation }}</p>
+    {% endif %}
     </li>
  </article>
 </div>

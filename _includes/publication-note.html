@@ -1,0 +1,6 @@
+{% for paper in site.publications %}
+  {% if paper.equal_contributors %}
+<p class="publication-note"><sup>*</sup> Equal contribution.</p>
+    {% break %}
+  {% endif %}
+{% endfor %}

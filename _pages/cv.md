@@ -60,4 +60,6 @@ redirect_from:
 {% for post in site.publications reversed %}
 {% include archive-single-cv.html %}
 {% endfor %}
+
+{% include publication-note.html %}
 {% endif %}
