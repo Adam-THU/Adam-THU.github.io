@@ -1,13 +1,21 @@
-{% assign local_link = post.url | relative_url %}
-{% assign paper_link = post.openreviewurl | default: post.arxivurl | default: local_link %}
+{% assign paper_link = post.openreviewurl | default: post.arxivurl | default: post.preprintsurl %}
+{% unless paper_link or post.status == 'submitted' %}
+  {% assign paper_link = post.url | relative_url %}
+{% endunless %}
 <article class="publication{% unless post.teaser %} publication--text{% endunless %}">
   {% if post.teaser %}
-  <a class="publication-figure" href="{{ paper_link | escape }}" aria-label="Read {{ post.title | escape }}">
+  {% if paper_link %}
+    <a class="publication-figure" href="{{ paper_link | escape }}" aria-label="Read {{ post.title | escape }}">
+  {% else %}
+    <div class="publication-figure">
+  {% endif %}
     <img src="{{ post.teaser | relative_url }}" alt="{{ post.teaser_alt | default: post.title | escape }}" width="{{ post.teaser_width | default: 960 }}" height="{{ post.teaser_height | default: 500 }}" loading="lazy">
-  </a>
+  {% if paper_link %}</a>{% else %}</div>{% endif %}
   {% endif %}
   <div class="publication-body">
-    <h3 class="publication-title"><a href="{{ paper_link | escape }}">{{ post.title }}</a></h3>
+    <h3 class="publication-title">
+      {% if paper_link %}<a href="{{ paper_link | escape }}">{{ post.title }}</a>{% else %}{{ post.title }}{% endif %}
+    </h3>
     {% if post.authors %}
     <p class="publication-authors">
       {%- for author in post.authors -%}
@@ -21,5 +29,6 @@
     {% if post.excerpt and post.excerpt != empty %}<p class="publication-summary">{{ post.excerpt | strip_html }}</p>{% endif %}
     {% if post.arxivurl %}<a class="publication-link" href="{{ post.arxivurl }}">arXiv</a>{% endif %}
     {% if post.openreviewurl %}<a class="publication-link" href="{{ post.openreviewurl | escape }}">OpenReview</a>{% endif %}
+    {% if post.preprintsurl %}<a class="publication-link" href="{{ post.preprintsurl | escape }}">Preprints.org</a>{% endif %}
   </div>
 </article>
