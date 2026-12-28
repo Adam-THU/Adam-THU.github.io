@@ -2,9 +2,11 @@
 title: "LLM Inference with On-Device NPUs: Hardware, Frameworks, and Optimization Techniques"
 collection: publications
 category: preprints
-status: submitted
+status: preprint
 permalink: /publication/npu-survey/
-redirect_to: /publications/
+preprintsurl: "https://www.preprints.org/manuscript/202612.2935/v1"
+redirect_to: "https://www.preprints.org/manuscript/202612.2935/v1"
+doi: "10.20944/preprints202612.2935.v1"
 date: 2026-12-24
 venue: "Preprint"
 excerpt: ""
